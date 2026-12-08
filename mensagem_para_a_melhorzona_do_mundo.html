@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para a Melhorzona do Mundo 🎮</title>
+    <!-- Tailwind CSS para estilização responsiva e moderna -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Quicksand e Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Configurações base de tipografia e fundo */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at top left, #2e1065, #1e1b4b, #311042, #0f172a);
+            background-size: 200% 200%;
+            animation: gradientBG 15s ease infinite;
+            overflow-x: hidden;
+        }
+
+        h1, h2, .font-display {
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Efeito Glassmorphism suave e brilhante */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(192, 132, 252, 0.35);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55),
+                        0 0 35px rgba(168, 85, 247, 0.2),
+                        inset 0 1px 1px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Animação dos ícones gamer flutuantes no fundo */
+        .floating-icon {
+            position: fixed;
+            bottom: -10vh;
+            color: rgba(192, 132, 252, 0.22);
+            user-select: none;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.55;
+            }
+            85% {
+                opacity: 0.45;
+            }
+            100% {
+                transform: translateY(-115vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Brilho animado na barra de progresso da meta */
+        .shimmer-bar {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shimmer-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.45),
+                transparent
+            );
+            animation: shimmer 2.5s infinite;
+        }
+
+        @keyframes shimmer {
+            100% {
+                left: 100%;
+            }
+        }
+
+        /* Pulso suave no selo "CONCLUÍDA" */
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 10px rgba(168, 85, 247, 0.45); }
+            50% { box-shadow: 0 0 22px rgba(168, 85, 247, 0.85); }
+        }
+
+        .badge-glow {
+            animation: pulseGlow 2.5s infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 sm:p-6 md:p-10 text-slate-100 relative">
+
+    <!-- Container para os ícones gamer flutuantes de fundo -->
+    <div id="icons-container" aria-hidden="true"></div>
+
+    <!-- Orbes de luz decorativos no fundo -->
+    <div class="fixed top-10 left-10 w-64 h-64 bg-purple-500/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="fixed bottom-10 right-10 w-72 h-72 bg-indigo-500/25 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- Cartão Principal -->
+    <main class="relative z-10 w-full max-w-2xl glass-card rounded-3xl p-6 sm:p-8 md:p-10 transition-all duration-500">
+        
+        <!-- Cabeçalho estilo Stream Overlay -->
+        <header class="flex flex-col gap-4 mb-6 pb-6 border-b border-purple-300/20">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <!-- Tag de Status -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/20 border border-purple-400/40 text-purple-200 text-xs sm:text-sm font-semibold tracking-wide badge-glow">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span>PIX GOAL • 100% CONCLUÍDA</span>
+                </div>
+
+                <!-- Ícone Gamer/Duo -->
+                <div class="flex items-center gap-1.5 text-purple-200/90 text-xs sm:text-sm font-medium bg-white/5 px-3 py-1.5 rounded-full border border-white/10">
+                    <!-- Ícone SVG de Controle Gamer -->
+                    <svg class="w-4 h-4 text-purple-400" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+                    </svg>
+                    <span>Melhorzão &amp; Melhorzona</span>
+                </div>
+            </div>
+
+            <!-- Barra de Progresso Decorativa da Metinha -->
+            <div class="bg-slate-950/60 p-3.5 rounded-2xl border border-purple-300/20 shadow-inner">
+                <div class="flex justify-between items-center text-xs sm:text-sm font-display font-bold mb-2">
+                    <span class="text-purple-200 flex items-center gap-1.5">
+                        🎮 Metinha da Streamer Perfeita
+                    </span>
+                    <span class="text-emerald-300 bg-emerald-500/15 px-2.5 py-0.5 rounded-full border border-emerald-400/30">
+                        100% COMPLETA! 🎉
+                    </span>
+                </div>
+                <div class="w-full h-4 bg-purple-950/80 rounded-full overflow-hidden p-0.5 border border-purple-400/30">
+                    <div class="h-full w-full rounded-full bg-gradient-to-r from-indigo-500 via-purple-500 to-fuchsia-400 shimmer-bar"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Corpo da Mensagem com o Texto Exato -->
+        <article class="relative bg-white/[0.04] rounded-2xl p-5 sm:p-7 border border-white/10 shadow-inner">
+            <!-- Aspas decorativas -->
+            <span class="absolute -top-4 left-5 text-4xl text-purple-400/40 font-serif select-none">“</span>
+            
+            <p class="text-base sm:text-lg leading-relaxed sm:leading-loose text-slate-100/95 font-normal tracking-wide selection:bg-purple-500 selection:text-white">
+                duozonaaaaa, te prometi completar toda sua metinha e cumpri, ce num sabe como eu fico bemmm feliz quando eu mando pix e vc sorri e agradeceee kkkkkkkk me sinto importante hehe e ver sua alegria quando betemos a metinha nao chega nem perto do valor dessa meta, se for pra te ver feliz, sorrindo e sempre sendo essa streamer perfeita pode ter certeza que se botar 1 milhao na meta eu dou um jeito de bater 1 milhao... é isso minha streamer queria so comemorar que tamo tendo um mes tao tao tao perfeito neee? falei q ia ser um mes perfeito pro melhorzão e pra melhorzona do mundo e to tentando cumpriiii ainda tem seu presentinho de mesversario, de aniversario, e mais uma metinha cheia pro natal hehe, espero muito que voce nunca canse de me ouvir ou ver falando ''vc é a melhorzona do mundo'' kkkkk (obs: mto ruim ficar sem te chamar assim no gta aff) e ja inicia outra metinha pro seu melhorzão do mundo? &lt;3
+            </p>
+
+            <span class="absolute -bottom-6 right-6 text-4xl text-purple-400/40 font-serif select-none">”</span>
+        </article>
+
+    </main>
+
+    <script>
+        // Gera ícones gamer/stream sutis no plano de fundo
+        function createFloatingIcons() {
+            const container = document.getElementById('icons-container');
+            const symbols = ['🎮', '✨', '🎧', '⭐', '🚀'];
+            const iconCount = 16;
+
+            for (let i = 0; i < iconCount; i++) {
+                const el = document.createElement('div');
+                el.classList.add('floating-icon');
+                el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                
+                const left = Math.random() * 100;
+                const size = Math.random() * 14 + 12;
+                const duration = Math.random() * 12 + 10;
+                const delay = Math.random() * 12;
+
+                el.style.left = `${left}vw`;
+                el.style.fontSize = `${size}px`;
+                el.style.animationDuration = `${duration}s`;
+                el.style.animationDelay = `-${delay}s`;
+
+                container.appendChild(el);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            createFloatingIcons();
+        });
+    </script>
+</body>
+</html>
