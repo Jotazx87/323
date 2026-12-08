@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para a Melhorzona do Mundo 💜</title>
+    <!-- Tailwind CSS para estilização responsiva e moderna -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Quicksand e Plus Jakarta Sans para uma leitura fofa, moderna e acolhedora -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Biblioteca Canvas Confetti para celebração interativa -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* Configurações base de tipografia e fundo */
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at top left, #2e1065, #1e1b4b, #3b0764, #170f2e);
+            background-size: 200% 200%;
+            animation: gradientBG 15s ease infinite;
+            overflow-x: hidden;
+        }
+
+        h1, h2, .font-display {
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Efeito Glassmorphism suave e brilhante */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(244, 114, 182, 0.35);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5),
+                        0 0 35px rgba(236, 72, 153, 0.2),
+                        inset 0 1px 1px rgba(255, 255, 255, 0.25);
+        }
+
+        /* Animação dos corações flutuantes no fundo */
+        .floating-heart {
+            position: fixed;
+            bottom: -10vh;
+            color: rgba(244, 114, 182, 0.25);
+            user-select: none;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.6;
+            }
+            85% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-115vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Brilho animado na barra de progresso da meta */
+        .shimmer-bar {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shimmer-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.45),
+                transparent
+            );
+            animation: shimmer 2.5s infinite;
+        }
+
+        @keyframes shimmer {
+            100% {
+                left: 100%;
+            }
+        }
+
+        /* Pulso suave no selo "AO VIVO / CONCLUÍDA" */
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 10px rgba(236, 72, 153, 0.5); }
+            50% { box-shadow: 0 0 22px rgba(236, 72, 153, 0.9); }
+        }
+
+        .badge-glow {
+            animation: pulseGlow 2.5s infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 sm:p-6 md:p-10 text-pink-50 relative">
+
+    <!-- Container para os corações flutuantes de fundo -->
+    <div id="hearts-container" aria-hidden="true"></div>
+
+    <!-- Orbes de luz decorativos no fundo -->
+    <div class="fixed top-10 left-10 w-64 h-64 bg-pink-500/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="fixed bottom-10 right-10 w-72 h-72 bg-purple-500/25 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- Cartão Principal Interativo -->
+    <main class="relative z-10 w-full max-w-2xl glass-card rounded-3xl p-6 sm:p-8 md:p-10 transition-all duration-500">
+        
+        <!-- Cabeçalho estilo Stream Overlay -->
+        <header class="flex flex-col gap-4 mb-6 pb-6 border-b border-pink-300/20">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <!-- Tag de Status -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pink-500/20 border border-pink-400/40 text-pink-200 text-xs sm:text-sm font-semibold tracking-wide badge-glow">
+                    <span class="w-2.5 h-2.5 rounded-full bg-pink-400 animate-ping"></span>
+                    <span>SUB / PIX GOAL • 100% CONCLUÍDA</span>
+                </div>
+
+                <!-- Ícone Gamer/Streamer -->
+                <div class="flex items-center gap-1.5 text-purple-200/80 text-xs sm:text-sm font-medium bg-white/5 px-3 py-1.5 rounded-full border border-white/10">
+                    <!-- Ícone SVG de Headset/Coração -->
+                    <svg class="w-4 h-4 text-pink-400" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    <span>Melhorzão & Melhorzona</span>
+                </div>
+            </div>
+
+            <!-- Barra de Progresso Decorativa da Metinha -->
+            <div class="bg-slate-950/50 p-3.5 rounded-2xl border border-purple-300/20 shadow-inner">
+                <div class="flex justify-between items-center text-xs sm:text-sm font-display font-bold mb-2">
+                    <span id="goal-label" class="text-pink-200 flex items-center gap-1.5">
+                        ✨ Metinha da Streamer Perfeita
+                    </span>
+                    <span id="goal-percent" class="text-emerald-300 bg-emerald-500/15 px-2.5 py-0.5 rounded-full border border-emerald-400/30">
+                        100% COMPLETA! 🎉
+                    </span>
+                </div>
+                <div class="w-full h-4 bg-purple-950/80 rounded-full overflow-hidden p-0.5 border border-pink-400/30">
+                    <div id="goal-bar" class="h-full w-full rounded-full bg-gradient-to-r from-pink-500 via-fuchsia-400 to-purple-400 shimmer-bar transition-all duration-1000"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Corpo da Carta com o Texto Exato -->
+        <article class="relative bg-white/[0.04] rounded-2xl p-5 sm:p-7 border border-white/10 shadow-inner mb-7">
+            <!-- Aspas decorativas -->
+            <span class="absolute -top-4 left-5 text-4xl text-pink-400/40 font-serif select-none">“</span>
+            
+            <p class="text-base sm:text-lg leading-relaxed sm:leading-loose text-pink-50/95 font-normal tracking-wide selection:bg-pink-500 selection:text-white">
+                duozonaaaaa, te prometi completar toda sua metinha e cumpri, ce num sabe como eu fico bemmm feliz quando eu mando pix e vc sorri e agradeceee kkkkkkkk me sinto importante hehe e ver sua alegria quando betemos a metinha nao chega nem perto do valor dessa meta, se for pra te ver feliz, sorrindo e sempre sendo essa streamer perfeita pode ter certeza que se botar 1 milhao na meta eu dou um jeito de bater 1 milhao... é isso minha streamer queria so comemorar que tamo tendo um mes tao tao tao perfeito neee? falei q ia ser um mes perfeito pro melhorzão e pra melhorzona do mundo e to tentando cumpriiii ainda tem seu presentinho de mesversario, de aniversario, e mais uma metinha cheia pro natal hehe, espero muito que voce nunca canse de me ouvir ou ver falando ''vc é a melhorzona do mundo'' kkkkk (obs: mto ruim ficar sem te chamar assim no gta aff) e ja inicia outra metinha pro seu melhorzão do mundo? &lt;3
+            </p>
+
+            <span class="absolute -bottom-6 right-6 text-4xl text-pink-400/40 font-serif select-none">”</span>
+        </article>
+
+        <!-- Área Interativa e Botão de Nova Metinha -->
+        <footer class="flex flex-col items-center gap-4">
+            <button 
+                id="new-goal-btn"
+                type="button"
+                class="group relative w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl font-display font-bold text-base sm:text-lg text-white bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 hover:from-pink-400 hover:via-rose-400 hover:to-purple-500 shadow-lg shadow-pink-500/30 hover:shadow-pink-500/50 transform hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer border border-pink-300/40"
+            >
+                <span class="text-xl group-hover:scale-125 transition-transform duration-200">💖</span>
+                <span id="btn-text">Iniciar Nova Metinha &lt;3</span>
+                <span class="text-xl group-hover:rotate-12 transition-transform duration-200">✨</span>
+            </button>
+
+            <!-- Mensagem de feedback fofa ao clicar no botão -->
+            <div id="feedback-toast" class="hidden text-center px-4 py-2.5 rounded-xl bg-pink-500/20 border border-pink-300/30 text-pink-100 text-xs sm:text-sm font-medium transition-all duration-300">
+                💜 Nova metinha iniciada com sucesso! O melhorzão do mundo já tá pronto pra bater ela! 💜
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        // Gera corações flutuantes sutis no plano de fundo
+        function createFloatingHearts() {
+            const container = document.getElementById('hearts-container');
+            const heartSymbols = ['💜', '💖', '✨', '💕', '🌸'];
+            const heartCount = 18;
+
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-heart');
+                heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                
+                // Posição horizontal, tamanho e duração aleatórios para naturalidade
+                const left = Math.random() * 100;
+                const size = Math.random() * 14 + 12; // 12px a 26px
+                const duration = Math.random() * 12 + 10; // 10s a 22s
+                const delay = Math.random() * 12;
+
+                heart.style.left = `${left}vw`;
+                heart.style.fontSize = `${size}px`;
+                heart.style.animationDuration = `${duration}s`;
+                heart.style.animationDelay = `-${delay}s`;
+
+                container.appendChild(heart);
+            }
+        }
+
+        // Dispara chuva de confetes e corações na tela
+        function triggerCelebration() {
+            if (typeof confetti === 'function') {
+                const colors = ['#f472b6', '#e879f9', '#c084fc', '#fb7185', '#ffffff'];
+
+                // Explosão central
+                confetti({
+                    particleCount: 80,
+                    spread: 75,
+                    origin: { y: 0.65 },
+                    colors: colors
+                });
+
+                // Explosões laterais suaves
+                setTimeout(() => {
+                    confetti({
+                        particleCount: 45,
+                        angle: 60,
+                        spread: 55,
+                        origin: { x: 0, y: 0.7 },
+                        colors: colors
+                    });
+                    confetti({
+                        particleCount: 45,
+                        angle: 120,
+                        spread: 55,
+                        origin: { x: 1, y: 0.7 },
+                        colors: colors
+                    });
+                }, 200);
+            }
+        }
+
+        // Inicialização e eventos ao carregar a janela
+        window.addEventListener('DOMContentLoaded', () => {
+            createFloatingHearts();
+
+            const btn = document.getElementById('new-goal-btn');
+            const btnText = document.getElementById('btn-text');
+            const toast = document.getElementById('feedback-toast');
+            const goalLabel = document.getElementById('goal-label');
+            const goalPercent = document.getElementById('goal-percent');
+            const goalBar = document.getElementById('goal-bar');
+
+            let clickCount = 0;
+
+            btn.addEventListener('click', () => {
+                clickCount++;
+                triggerCelebration();
+
+                // Atualiza visualmente a barra para simular o início de uma nova metinha especial
+                toast.classList.remove('hidden');
+                btnText.textContent = clickCount === 1 
+                    ? 'Nova Metinha Ativada! Mandar Mais Amor <3' 
+                    : `Metinha #${clickCount + 1} Ativa! Te Amo Duozona <3`;
+
+                goalLabel.textContent = '🚀 Nova Metinha: Fazer a Melhorzona Sorrir';
+                goalPercent.textContent = '0% → RUMO AOS 100% 💜';
+                goalPercent.className = 'text-pink-200 bg-pink-500/20 px-2.5 py-0.5 rounded-full border border-pink-400/40';
+                
+                // Anima a barra reiniciando e preenchendo um pouquinho de amor inicial
+                goalBar.style.width = '15%';
+                setTimeout(() => {
+                    goalBar.style.width = '25%';
+                }, 400);
+            });
+        });
+    </script>
+</body>
+</html>
